@@ -28,6 +28,7 @@ add_library(lob_core STATIC
     src/order_book.cpp
     src/simulator.cpp
     src/avellaneda_stoikov.cpp
+    src/metrics.cpp
 )
 
 target_include_directories(lob_core PUBLIC
@@ -90,3 +91,10 @@ add_executable(lob_fuzz_cli
 )
 target_link_libraries(lob_fuzz_cli PRIVATE lob_core)
 target_compile_options(lob_fuzz_cli PRIVATE ${LOB_WARNING_FLAGS} ${LOB_OPTIMIZE_FLAGS})
+
+# Backtest executable
+add_executable(lob_backtest
+    src/main_backtest.cpp
+)
+target_link_libraries(lob_backtest PRIVATE lob_core)
+target_compile_options(lob_backtest PRIVATE ${LOB_WARNING_FLAGS} ${LOB_OPTIMIZE_FLAGS})

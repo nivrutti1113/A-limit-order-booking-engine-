@@ -1,0 +1,5 @@
+strategy_name,gamma,latency_ms,maker_fee_bps,queue_model,total_pnl,spread_capture_pnl,inventory_pnl,total_fees,sharpe_ratio,max_drawdown,final_inventory,max_abs_inventory,mean_abs_inventory,total_quotes_sent,total_fills_count,fill_rate,avg_quote_lifetime_ms,adverse_selection_1s_bps,adverse_selection_10s_bps
+AvellanedaStoikov,0.1,1,0,Pessimistic,4541.7300,-41.6200,4583.3500,0.0000,562.4742,3516.4000,-472,472.0000,451.5833,6099,472,0.077390,0.000000,-0.430607,-0.430484
+Baseline_SymmetricFixedSpread,0.000000,1,0.000000,Pessimistic,4015.6400,7.6900,4007.9500,0.0000,569.3972,3069.4000,-412,412.0000,393.9333,6099,442,0.072471,0.000000,-0.419693,-0.419467
+Baseline_LinearInventorySkew,0.000000,1,0.000000,Pessimistic,4360.0200,-38.1800,4398.2000,0.0000,563.8435,3367.4000,-452,452.0000,431.9167,6099,482,0.079029,0.000000,-0.422123,-0.421933
+Baseline_DoNothing,0.000000,1,0.000000,Pessimistic,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0,0.0000,0.0000,0,0,0.000000,0.000000,0.000000,0.000000
