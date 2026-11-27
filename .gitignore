@@ -1,0 +1,28 @@
+# Build artifacts
+build/
+bin/
+lib/
+*.o
+*.a
+*.exe
+*.dll
+*.so
+*.dylib
+*.pyd
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Data & cache
+data/*.csv.gz
+data/*.parquet

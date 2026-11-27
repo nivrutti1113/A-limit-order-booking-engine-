@@ -1,0 +1,73 @@
+cmake_minimum_required(VERSION 3.20)
+project(lob_mm VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Warning flags for our targets (not third-party submodules)
+set(LOB_WARNING_FLAGS -Wall -Wextra -Wpedantic)
+if(NOT MSVC)
+    set(LOB_OPTIMIZE_FLAGS -O3)
+    include(CheckCXXCompilerFlag)
+    check_cxx_compiler_flag("-march=native" COMPILER_SUPPORTS_MARCH_NATIVE)
+    if(COMPILER_SUPPORTS_MARCH_NATIVE)
+        list(APPEND LOB_OPTIMIZE_FLAGS -march=native)
+    endif()
+endif()
+
+# Sanitizer options
+option(ENABLE_SANITY "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+if(ENABLE_SANITY AND NOT MSVC)
+    add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=address,undefined)
+endif()
+
+# Core Library
+add_library(lob_core STATIC
+    src/order_book.cpp
+)
+
+target_include_directories(lob_core PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+)
+target_compile_options(lob_core PRIVATE ${LOB_WARNING_FLAGS} ${LOB_OPTIMIZE_FLAGS})
+
+# Fetch GoogleTest
+include(FetchContent)
+FetchContent_Declare(
+    googletest
+    URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+# For Windows: Prevent overriding the parent project's compiler/linker settings
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googletest)
+
+# Fetch Google Benchmark
+FetchContent_Declare(
+    googlebenchmark
+    URL https://github.com/google/benchmark/archive/refs/tags/v1.8.3.zip
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+set(BENCHMARK_ENABLE_WERROR OFF CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googlebenchmark)
+
+# Tests executable
+enable_testing()
+add_executable(lob_tests
+    tests/test_order_book.cpp
+)
+target_link_libraries(lob_tests PRIVATE lob_core gtest_main)
+target_compile_options(lob_tests PRIVATE ${LOB_WARNING_FLAGS} ${LOB_OPTIMIZE_FLAGS})
+add_test(NAME lob_tests COMMAND lob_tests)
+
+# Benchmarks executable
+add_executable(lob_bench
+    bench/bench_matching.cpp
+)
+target_link_libraries(lob_bench PRIVATE lob_core benchmark::benchmark)
+target_compile_options(lob_bench PRIVATE ${LOB_WARNING_FLAGS} ${LOB_OPTIMIZE_FLAGS})
