@@ -156,6 +156,11 @@ def run_fuzz(total_ops: int = 100000, seed: int = 42):
 
 if __name__ == "__main__":
     count = 100000
-    if len(sys.argv) > 1:
-        count = int(sys.argv[1])
+    for idx, arg in enumerate(sys.argv[1:], 1):
+        if arg in ("--operations", "-n") and idx < len(sys.argv) - 1:
+            count = int(sys.argv[idx + 1])
+            break
+        elif arg.isdigit():
+            count = int(arg)
+            break
     run_fuzz(count)

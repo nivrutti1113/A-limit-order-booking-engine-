@@ -13,14 +13,19 @@ build:
 
 test: build
 	$(BUILD_DIR)/lob_tests.exe
+	$(BUILD_DIR)/lob_property_tests.exe
+	$(PYTHON) python/fuzz_compare.py --operations 100000
 
 bench: build
 	$(BUILD_DIR)/lob_bench.exe
 
 results: build
+	$(PYTHON) python/calibrate.py --data data/synthetic_market_data.csv --train-ratio 0.4
+	$(BUILD_DIR)/lob_backtest.exe data/synthetic_market_data.csv
 	$(PYTHON) python/analyze.py
 
 plots: results
+	$(PYTHON) python/analyze.py
 
 clean:
 	rm -rf $(BUILD_DIR)
