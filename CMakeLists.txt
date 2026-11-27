@@ -65,9 +65,24 @@ target_link_libraries(lob_tests PRIVATE lob_core gtest_main)
 target_compile_options(lob_tests PRIVATE ${LOB_WARNING_FLAGS} ${LOB_OPTIMIZE_FLAGS})
 add_test(NAME lob_tests COMMAND lob_tests)
 
+# Property tests (1,000,000 operations)
+add_executable(lob_property_tests
+    tests/test_property.cpp
+)
+target_link_libraries(lob_property_tests PRIVATE lob_core)
+target_compile_options(lob_property_tests PRIVATE ${LOB_WARNING_FLAGS} ${LOB_OPTIMIZE_FLAGS})
+add_test(NAME lob_property_tests COMMAND lob_property_tests)
+
 # Benchmarks executable
 add_executable(lob_bench
     bench/bench_matching.cpp
 )
 target_link_libraries(lob_bench PRIVATE lob_core benchmark::benchmark)
 target_compile_options(lob_bench PRIVATE ${LOB_WARNING_FLAGS} ${LOB_OPTIMIZE_FLAGS})
+
+# CLI Fuzzing harness
+add_executable(lob_fuzz_cli
+    src/cli_fuzz.cpp
+)
+target_link_libraries(lob_fuzz_cli PRIVATE lob_core)
+target_compile_options(lob_fuzz_cli PRIVATE ${LOB_WARNING_FLAGS} ${LOB_OPTIMIZE_FLAGS})

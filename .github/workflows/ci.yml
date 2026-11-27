@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build python3 python3-pip
+
+      - name: Configure CMake (Debug + ASan + UBSan)
+        run: |
+          cmake -B build_asan -G "Ninja" \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DENABLE_SANITY=ON
+
+      - name: Build with ASan & UBSan
+        run: |
+          cmake --build build_asan -j
+
+      - name: Run Unit Tests under ASan + UBSan
+        run: |
+          ./build_asan/lob_tests
+
+      - name: Run 1,000,000 Operations Property Test under ASan + UBSan
+        run: |
+          ./build_asan/lob_property_tests
+
+      - name: Run Differential Fuzzing vs Reference LOB
+        run: |
+          # Copy binary to build/ so fuzz_compare finds it
+          mkdir -p build
+          cp build_asan/lob_fuzz_cli build/
+          python3 python/fuzz_compare.py 100000
+
+      - name: Build Release (Optimized -O3 -march=native)
+        run: |
+          cmake -B build_rel -G "Ninja" -DCMAKE_BUILD_TYPE=Release
+          cmake --build build_rel -j
+
+      - name: Run Benchmark Smoke Test
+        run: |
+          ./build_rel/lob_bench --benchmark_filter="BM_RealisticMix.*" --benchmark_min_time=0.1s
