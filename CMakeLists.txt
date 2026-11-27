@@ -27,6 +27,7 @@ endif()
 add_library(lob_core STATIC
     src/order_book.cpp
     src/simulator.cpp
+    src/avellaneda_stoikov.cpp
 )
 
 target_include_directories(lob_core PUBLIC
@@ -62,6 +63,7 @@ enable_testing()
 add_executable(lob_tests
     tests/test_order_book.cpp
     tests/test_simulator.cpp
+    tests/test_strategy.cpp
 )
 target_link_libraries(lob_tests PRIVATE lob_core gtest_main)
 target_compile_options(lob_tests PRIVATE ${LOB_WARNING_FLAGS} ${LOB_OPTIMIZE_FLAGS})

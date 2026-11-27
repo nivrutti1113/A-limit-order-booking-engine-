@@ -1,0 +1,7 @@
+{
+  "A": 4.913092658239203,
+  "k": 0.022533894187764483,
+  "r_squared": 0.02343348749382479,
+  "train_ratio": 0.4,
+  "data_file": "data/synthetic_market_data.csv"
+}
