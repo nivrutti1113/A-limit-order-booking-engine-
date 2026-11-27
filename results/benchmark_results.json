@@ -1,0 +1,122 @@
+{
+  "context": {
+    "date": "2026-11-27T10:11:20-00:00",
+    "host_name": "DESKTOP-3E2OPD9",
+    "executable": "C:\\Users\\welcome\\OneDrive\\Desktop\\Limit Order Book Engine\\build\\lob_bench.exe",
+    "num_cpus": 4,
+    "mhz_per_cpu": 1697,
+    "caches": [
+      {
+        "type": "Data",
+        "level": 1,
+        "size": 16384,
+        "num_sharing": 1
+      },
+      {
+        "type": "Instruction",
+        "level": 1,
+        "size": 65536,
+        "num_sharing": 1
+      },
+      {
+        "type": "Unified",
+        "level": 2,
+        "size": 2097152,
+        "num_sharing": 1
+      }
+    ],
+    "load_avg": [],
+    "library_build_type": "release"
+  },
+  "benchmarks": [
+    {
+      "name": "BM_Throughput_RealisticMix<OrderBookMap>",
+      "family_index": 0,
+      "per_family_instance_index": 0,
+      "run_name": "BM_Throughput_RealisticMix<OrderBookMap>",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 32,
+      "real_time": 1.8010005354881287e+01,
+      "cpu_time": 1.7578125000000000e+01,
+      "time_unit": "ms",
+      "items_per_second": 5.6888888888888890e+06
+    },
+    {
+      "name": "BM_Throughput_RealisticMix<OrderBookFlat>",
+      "family_index": 1,
+      "per_family_instance_index": 0,
+      "run_name": "BM_Throughput_RealisticMix<OrderBookFlat>",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 37,
+      "real_time": 1.7540590183154958e+01,
+      "cpu_time": 1.7314189189189189e+01,
+      "time_unit": "ms",
+      "items_per_second": 5.7756097560975607e+06
+    },
+    {
+      "name": "BM_Throughput_AddLimitOnly<OrderBookFlat>",
+      "family_index": 2,
+      "per_family_instance_index": 0,
+      "run_name": "BM_Throughput_AddLimitOnly<OrderBookFlat>",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 41,
+      "real_time": 1.6500089226699458e+01,
+      "cpu_time": 1.5243902439024390e+01,
+      "time_unit": "ms",
+      "items_per_second": 6.5600000000000000e+06
+    },
+    {
+      "name": "BM_Throughput_CancelOnly<OrderBookFlat>",
+      "family_index": 3,
+      "per_family_instance_index": 0,
+      "run_name": "BM_Throughput_CancelOnly<OrderBookFlat>",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 64,
+      "real_time": 7.4459835886955261e+00,
+      "cpu_time": 8.0566406250000000e+00,
+      "time_unit": "ms",
+      "items_per_second": 6.2060606060606064e+06
+    },
+    {
+      "name": "BM_Throughput_MarketSweep<OrderBookFlat>/iterations:1000",
+      "family_index": 4,
+      "per_family_instance_index": 0,
+      "run_name": "BM_Throughput_MarketSweep<OrderBookFlat>/iterations:1000",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 1000,
+      "real_time": 1.9161939620971680e+01,
+      "cpu_time": 1.5625000000000000e+01,
+      "time_unit": "us",
+      "items_per_second": 3.2000000000000000e+06
+    },
+    {
+      "name": "BM_ZeroAllocationsHotPath<OrderBookFlat>/iterations:10",
+      "family_index": 5,
+      "per_family_instance_index": 0,
+      "run_name": "BM_ZeroAllocationsHotPath<OrderBookFlat>/iterations:10",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 10,
+      "real_time": 1.9861483573913574e+07,
+      "cpu_time": 2.0312500000000000e+07,
+      "time_unit": "ns"
+    }
+  ]
+}
