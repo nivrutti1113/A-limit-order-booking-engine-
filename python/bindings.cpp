@@ -53,12 +53,16 @@ PYBIND11_MODULE(lob_mm, m) {
     // OrderBook (OrderBookFlat)
     py::class_<OrderBook>(m, "OrderBook")
         .def(py::init<>())
-        .def("add_limit", &OrderBook::add_limit,
-             py::arg("id"), py::arg("side"), py::arg("price"), py::arg("qty"), py::arg("timestamp") = 0)
-        .def("add_market", &OrderBook::add_market,
-             py::arg("id"), py::arg("side"), py::arg("qty"), py::arg("timestamp") = 0)
+        .def("add_limit", [](OrderBook& book, OrderId id, Side side, Price price, Qty qty, Timestamp ts) {
+            return book.add_limit(id, side, price, qty, ts);
+        }, py::arg("id"), py::arg("side"), py::arg("price"), py::arg("qty"), py::arg("timestamp") = 0)
+        .def("add_market", [](OrderBook& book, OrderId id, Side side, Qty qty, Timestamp ts) {
+            return book.add_market(id, side, qty, ts);
+        }, py::arg("id"), py::arg("side"), py::arg("qty"), py::arg("timestamp") = 0)
         .def("cancel", &OrderBook::cancel, py::arg("id"))
-        .def("modify", &OrderBook::modify, py::arg("id"), py::arg("new_qty"))
+        .def("modify", [](OrderBook& book, OrderId id, Qty new_qty, Timestamp ts) {
+            return book.modify(id, new_qty, ts);
+        }, py::arg("id"), py::arg("new_qty"), py::arg("timestamp") = 0)
         .def("has_bid", &OrderBook::has_bid)
         .def("has_ask", &OrderBook::has_ask)
         .def("best_bid", &OrderBook::best_bid)
@@ -66,20 +70,12 @@ PYBIND11_MODULE(lob_mm, m) {
         .def("spread", &OrderBook::spread)
         .def("mid", &OrderBook::mid)
         .def("volume_at_price", &OrderBook::volume_at_price, py::arg("side"), py::arg("price"))
-        .def("get_top_bids", [](const OrderBook& book, size_t n) {
-            std::vector<LevelDepth> out;
-            book.get_bids(n, out);
-            return out;
-        }, py::arg("n"))
-        .def("get_top_asks", [](const OrderBook& book, size_t n) {
-            std::vector<LevelDepth> out;
-            book.get_asks(n, out);
-            return out;
-        }, py::arg("n"))
+        .def("depth", [](const OrderBook& book, Side side, size_t n) {
+            return book.depth(side, n);
+        }, py::arg("side"), py::arg("n"))
         .def("find_order", &OrderBook::find_order, py::arg("id"))
         .def("clear", &OrderBook::clear)
-        .def("size", &OrderBook::size)
-        .def("empty", &OrderBook::empty)
+        .def("resting_order_count", &OrderBook::resting_order_count)
         .def("assert_invariants", &OrderBook::assert_invariants);
 
     // Simulation Config

@@ -98,3 +98,18 @@ add_executable(lob_backtest
 )
 target_link_libraries(lob_backtest PRIVATE lob_core)
 target_compile_options(lob_backtest PRIVATE ${LOB_WARNING_FLAGS} ${LOB_OPTIMIZE_FLAGS})
+
+# Optional Python bindings via pybind11
+option(BUILD_PYTHON_BINDINGS "Build Python pybind11 module" OFF)
+if(BUILD_PYTHON_BINDINGS)
+    find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
+    FetchContent_Declare(
+        pybind11
+        URL https://github.com/pybind/pybind11/archive/refs/tags/v2.12.0.zip
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    )
+    FetchContent_MakeAvailable(pybind11)
+    pybind11_add_module(lob_mm python/bindings.cpp)
+    target_link_libraries(lob_mm PRIVATE lob_core)
+    target_compile_options(lob_mm PRIVATE ${LOB_WARNING_FLAGS} ${LOB_OPTIMIZE_FLAGS})
+endif()
