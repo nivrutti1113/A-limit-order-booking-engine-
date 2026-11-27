@@ -836,6 +836,23 @@ public:
         return lvl ? lvl->total_qty : 0;
     }
 
+    void clear_level(Side side, Price price) {
+        LimitLevel* lvl = (side == Side::Buy) ? bids_.find_level(price) : asks_.find_level(price);
+        if (!lvl) return;
+        while (lvl->head != nullptr) {
+            Order* o = lvl->head;
+            lvl->remove(o);
+            id_map_.erase(o->id);
+            pool_.deallocate(o);
+        }
+        if (side == Side::Buy) {
+            bids_.remove_level_if_empty(lvl);
+        } else {
+            asks_.remove_level_if_empty(lvl);
+        }
+        assert_invariants();
+    }
+
     [[nodiscard]] std::optional<OrderInfo> find_order(OrderId id) const noexcept {
         const Order* order = id_map_.find(id);
         if (!order) return std::nullopt;
